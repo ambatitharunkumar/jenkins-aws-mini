@@ -1,0 +1,17 @@
+// Scripted pipeline equivalent (for comparison). To use it, set the job's Script Path to Jenkinsfile.scripted
+node {
+    try {
+        stage('Checkout') { checkout scm }
+        stage('Test') {
+            docker.image('python:3.11-slim').inside {
+                sh 'pip install -r requirements-dev.txt && python -m pytest tests'
+            }
+        }
+        stage('Build') { sh "docker build -t task-tracker:${env.BUILD_NUMBER} ." }
+    } catch (e) {
+        currentBuild.result = 'FAILURE'
+        throw e
+    } finally {
+        cleanWs()
+    }
+}

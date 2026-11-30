@@ -1,0 +1,15 @@
+git
+github
+workflow-aggregator
+pipeline-stage-view
+docker-workflow
+credentials-binding
+aws-credentials
+pipeline-aws
+junit
+warnings-ng
+timestamper
+ws-cleanup
+ansicolor
+build-timeout
+configuration-as-code
